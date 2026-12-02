@@ -17,7 +17,7 @@ importers:
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^6.0.0
-        version: 6.1.0(vite@8.4.0(sass-embedded@1.108.2)(sass@1.108.2))(vue@3.5.46)
+        version: 6.1.1(vite@8.4.0(sass-embedded@1.108.2)(sass@1.108.2))(vue@3.5.46)
       sass-embedded:
         specifier: ^1.98.0
         version: 1.108.2
@@ -431,8 +431,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@vitejs/plugin-vue@6.1.0':
-    resolution: {integrity: sha512-iRZJ4RVEnrQBIxfpJFFu5cJut0VN0ukptYXY7Vyl61z6F1p/r5Sfj2NxaJ3Y8eCPy3qurm2At9g4NN7kK++2fw==}
+  '@vitejs/plugin-vue@6.1.1':
+    resolution: {integrity: sha512-ESHe2nVa454xILK3YHLF0NCbtk6CMib3VdxAcGuyis1P6amD5WtTxkPXrQc6s6NtGzqz/Nf9aNA22wJJA8rK7g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
@@ -1617,7 +1617,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@vitejs/plugin-vue@6.1.0(vite@8.4.0(sass-embedded@1.108.2)(sass@1.108.2))(vue@3.5.46)':
+  '@vitejs/plugin-vue@6.1.1(vite@8.4.0(sass-embedded@1.108.2)(sass@1.108.2))(vue@3.5.46)':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.0(sass-embedded@1.108.2)(sass@1.108.2)
