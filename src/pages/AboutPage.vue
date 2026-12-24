@@ -14,7 +14,7 @@
       <!-- Header -->
       <header class="cs-header">
         <div class="cs-portrait-wrap">
-          <img src="/images/me1.jpg" alt="Portrait of Janis Walliser" class="cs-portrait" />
+          <img src="/images/me1.jpg" alt="Portrait of Janis Walliser" class="cs-portrait" width="960" height="641" />
         </div>
         <div class="cs-identity">
           <h1 class="cs-name">Janis Walliser</h1>
@@ -170,6 +170,17 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { usePageHead } from '../composables/usePageHead.js'
+import { profileStructuredData } from '../seo/structuredData.js'
+
+usePageHead({
+  title: 'About Janis Walliser — PhyberApex',
+  description:
+    'Who is Janis Walliser (PhyberApex)? Software and security engineer at Salesforce, Vue.js developer, board gamer, vinyl collector and miniature painter, written up as a character sheet.',
+  path: '/about',
+  type: 'profile',
+  jsonLd: [profileStructuredData('/about')],
+})
 
 const META_FIELDS = [
   { label: 'Class',      value: 'PMTS Software Engineer' },

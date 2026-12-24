@@ -3,7 +3,7 @@
     <div class="navbar-inner">
       <!-- Logo / Home -->
       <router-link to="/" class="navbar-brand">
-        <img src="/images/phyberapex-logo.png" alt="PhyberApex logo" class="navbar-logo" />
+        <img src="/images/phyberapex-logo.png" alt="PhyberApex logo" class="navbar-logo" width="128" height="128" />
         <span class="navbar-name">PhyberApex</span>
       </router-link>
 

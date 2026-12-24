@@ -204,8 +204,21 @@
 
 <script setup>
 import resumeData from '@data/resume.json'
+import { usePageHead } from '../../composables/usePageHead.js'
+import { profileStructuredData } from '../../seo/structuredData.js'
+import { CV_ALTERNATES } from '../../seo/cvAlternates.js'
 
 const data = resumeData
+
+usePageHead({
+  title: 'Janis Walliser — CV',
+  description:
+    'CV of Janis Walliser (PhyberApex), PMTS Software Engineer at Salesforce in Kaiserslautern, Germany: work experience, skills, certifications, talks and projects.',
+  path: '/cv',
+  type: 'profile',
+  alternates: CV_ALTERNATES,
+  jsonLd: [profileStructuredData('/cv')],
+})
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 

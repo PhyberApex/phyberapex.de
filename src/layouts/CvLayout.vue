@@ -11,18 +11,18 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted } from 'vue'
+import { useHead } from '@unhead/vue'
 
 const window = globalThis.window
 
-onMounted(() => {
-  if (document) document.body.style.backgroundColor = '#fff'
-})
-
-onUnmounted(() => {
-  if (document) document.body.style.backgroundColor = ''
-})
+useHead({ bodyAttrs: { class: 'cv-page' } })
 </script>
+
+<style>
+body.cv-page {
+  background-color: #fff;
+}
+</style>
 
 <style scoped>
 .cv-shell {

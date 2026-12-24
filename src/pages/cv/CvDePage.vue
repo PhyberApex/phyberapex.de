@@ -199,8 +199,22 @@
 
 <script setup>
 import resumeData from '@data/resume.de.json'
+import { usePageHead } from '../../composables/usePageHead.js'
+import { profileStructuredData } from '../../seo/structuredData.js'
+import { CV_ALTERNATES } from '../../seo/cvAlternates.js'
 
 const data = resumeData
+
+usePageHead({
+  title: 'Janis Walliser — Lebenslauf',
+  description:
+    'Lebenslauf von Janis Walliser (PhyberApex), PMTS Software Engineer bei Salesforce in Kaiserslautern: Berufserfahrung, Kenntnisse, Zertifikate, Vorträge und Projekte.',
+  path: '/lebenslauf',
+  lang: 'de',
+  type: 'profile',
+  alternates: CV_ALTERNATES,
+  jsonLd: [profileStructuredData('/lebenslauf')],
+})
 
 function parseDate(dateStr) {
   if (!dateStr) return null

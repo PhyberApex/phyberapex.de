@@ -21,7 +21,7 @@
 
         <div class="vinyl-output">
           <div class="vinyl-readme">
-            <div class="vinyl-readme-title"># Vinyl Collection</div>
+            <h1 class="vinyl-readme-title"># Vinyl Collection</h1>
             <div class="vinyl-readme-text">Game &amp; anime OSTs. All wall-mounted. A listening collection and a display.</div>
           </div>
         </div>
@@ -70,6 +70,15 @@
 </template>
 
 <script setup>
+import { usePageHead } from '../../composables/usePageHead.js'
+
+usePageHead({
+  title: 'Vinyl — Janis Walliser (PhyberApex)',
+  description:
+    'The video game and anime soundtrack vinyl collection of Janis Walliser (PhyberApex), from Transistor to VA-11 HALL-A.',
+  path: '/interests/vinyl',
+})
+
 const records = [
   { title: 'Transistor', artist: 'Darren Korb', note: 'Unique blend of electronic and acoustic. Absolute favorite.', color: '#c0392b', featured: false },
   { title: 'VA-11 HALL-A', artist: 'Garoad', note: 'Cyberpunk bar atmosphere, perfectly captured.', color: '#1bb2e5', featured: true },

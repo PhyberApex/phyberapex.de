@@ -1,5 +1,5 @@
 <template>
-  <div class="th-root">
+  <div class="th-root" :class="{ 'await-hydration': !hydrated }">
     <!-- macOS-style terminal window -->
     <div class="th-window">
       <div class="th-titlebar">
@@ -18,7 +18,8 @@
         </div>
 
         <!-- Rendered history lines -->
-        <div
+        <component
+          :is="line.heading ? 'h1' : 'div'"
           v-for="(line, i) in lines"
           :key="i"
           class="th-line"
@@ -32,7 +33,7 @@
           </template>
           <template v-else-if="line.type === 'out'">{{ line.text }}</template>
           <!-- gap: empty by design -->
-        </div>
+        </component>
 
         <!-- Line currently being typed -->
         <div v-if="typing !== null" class="th-line th-line--cmd" aria-live="polite">
@@ -62,14 +63,21 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { usePageHead } from '../composables/usePageHead.js'
+import { homeStructuredData } from '../seo/structuredData.js'
 
-const lines = ref([])
-const typing = ref(null)
-const blinking = ref(false)
+usePageHead({
+  title: 'Janis Walliser (PhyberApex) — Software & Security Engineer',
+  description:
+    'Personal site of Janis Walliser, known online as PhyberApex: PMTS Software Engineer at Salesforce, security engineer and Vue.js developer based in Kaiserslautern, Germany.',
+  path: '/',
+  type: 'profile',
+  jsonLd: [homeStructuredData],
+})
 
 const SCRIPT = [
   { type: 'cmd',  text: 'whoami' },
-  { type: 'out',  text: 'Janis Walliser. PMTS Software Engineer @ Salesforce.' },
+  { type: 'out',  text: 'Janis Walliser. PMTS Software Engineer @ Salesforce.', heading: true },
   { type: 'out',  text: 'Security engineer. Vue.js developer. Miniature painter.' },
   { type: 'out',  text: 'Dog dad to Morty, a 7-year-old golden retriever.' },
   { type: 'gap' },
@@ -81,6 +89,14 @@ const SCRIPT = [
   { type: 'out',  text: 'Painting: Zombicide survivors.' },
   { type: 'out',  text: 'Collecting: 16 Salesforce plushies. Still growing.' },
 ]
+
+// The prerendered markup carries the finished session, so crawlers and
+// no-JS visitors get the full text; the typing animation replays it from
+// empty once the page is hydrated.
+const lines = ref(SCRIPT)
+const typing = ref(null)
+const blinking = ref(true)
+const hydrated = ref(false)
 
 function sleep(ms) {
   return new Promise(r => setTimeout(r, ms))
@@ -123,12 +139,12 @@ onMounted(() => {
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  if (prefersReduced) {
-    lines.value = SCRIPT
-    blinking.value = true
-    return
-  }
+  hydrated.value = true
 
+  if (prefersReduced) return
+
+  lines.value = []
+  blinking.value = false
   runAnimation()
 })
 
@@ -220,6 +236,7 @@ onUnmounted(() => {
 
 /* ── Lines ── */
 .th-line { line-height: 1.65; }
+h1.th-line { font: inherit; }
 .th-line--cmd  { color: #1bb2e5; font-weight: 500; }
 .th-line--out  { color: #c9d1d9; }
 .th-line--dirs { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
