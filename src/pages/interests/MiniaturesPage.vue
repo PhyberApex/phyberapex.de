@@ -21,7 +21,7 @@
 
         <div class="mini-output">
           <div class="mini-readme">
-            <div class="mini-readme-title"># Miniature Painting</div>
+            <h1 class="mini-readme-title"># Miniature Painting</h1>
             <div class="mini-readme-text">Methodical work at the opposite end of software engineering. Size 0 brush, not a keyboard.</div>
           </div>
         </div>
@@ -110,6 +110,15 @@
 </template>
 
 <script setup>
+import { usePageHead } from '../../composables/usePageHead.js'
+
+usePageHead({
+  title: 'Miniatures — Janis Walliser (PhyberApex)',
+  description:
+    'Miniature painting projects by Janis Walliser (PhyberApex): what is on the painting desk and how far along each one is.',
+  path: '/interests/miniatures',
+})
+
 const STAGES = [
   { key: 'primed',    label: 'Primed' },
   { key: 'base',      label: 'Base' },

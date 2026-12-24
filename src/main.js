@@ -1,10 +1,10 @@
-import { createApp } from 'vue'
-import router from './router.js'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
+import { routes, scrollBehavior } from './router.js'
 import './styles/global.scss'
 import './styles/prose.scss'
 import { initUmami } from './utils/analytics.js'
 
-initUmami()
-
-createApp(App).use(router).mount('#app')
+export const createApp = ViteSSG(App, { routes, scrollBehavior }, ({ isClient }) => {
+  if (isClient) initUmami()
+})

@@ -9,6 +9,10 @@ This is the repository for my personal website [phyberapex.de](https://phyberape
 
 ## Development
 
+### Build
+
+`pnpm build` runs [vite-ssg](https://github.com/antfu-collective/vite-ssg), which prerenders every route to a static HTML file in `dist/` and writes `dist/sitemap.xml`. Static routes from `src/router.js` and every project in `src/data/projects.js` are picked up automatically. Each page sets its own title, description and social tags through `usePageHead` (`src/composables/usePageHead.js`).
+
 ### Analytics Setup
 
 This project uses [Umami](https://umami.is/) for privacy-focused analytics. Analytics is optional and gracefully disabled if not configured.

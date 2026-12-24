@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phyberapex.de/sitemap.xml

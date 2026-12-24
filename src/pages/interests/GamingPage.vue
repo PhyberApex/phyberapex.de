@@ -21,7 +21,7 @@
 
         <div class="gaming-output">
           <div class="gaming-readme">
-            <div class="gaming-readme-title"># Tabletop Gaming</div>
+            <h1 class="gaming-readme-title"># Tabletop Gaming</h1>
             <div class="gaming-readme-text">Cooperative, legacy, miniature-based. Preferably all three at once.</div>
           </div>
         </div>
@@ -100,6 +100,15 @@
 </template>
 
 <script setup>
+import { usePageHead } from '../../composables/usePageHead.js'
+
+usePageHead({
+  title: 'Gaming — Janis Walliser (PhyberApex)',
+  description:
+    'The board games, tabletop RPGs and video games Janis Walliser (PhyberApex) is currently playing, from D&D campaigns to Zombicide.',
+  path: '/interests/gaming',
+})
+
 const games = [
   {
     title: 'Dragons of Stormwreck Isle',

@@ -1,5 +1,6 @@
 <template>
   <div class="term-root">
+    <h1 class="sr-only">Projects by Janis Walliser</h1>
     <!-- Terminal window for projects -->
     <div class="term-window">
       <!-- Title bar -->
@@ -83,6 +84,14 @@
 
 <script setup>
 import { PROJECTS, CONTRIB } from '../../data/projects.js'
+import { usePageHead } from '../../composables/usePageHead.js'
+
+usePageHead({
+  title: 'Projects — Janis Walliser (PhyberApex)',
+  description:
+    'Open-source and side projects by Janis Walliser (PhyberApex): homelab AI tooling, Discord bots, e-paper servers, Vue.js libraries and more.',
+  path: '/projects',
+})
 </script>
 
 <style scoped>

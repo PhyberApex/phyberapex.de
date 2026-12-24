@@ -1,6 +1,6 @@
 <template>
   <div class="pd-page">
-    <div v-if="content">
+    <div>
       <!-- Header -->
       <div class="pd-header">
         <div class="pd-back-row">
@@ -47,26 +47,32 @@
       <!-- Outro -->
       <p v-if="content.outroHtml" class="pd-outro" v-html="content.outroHtml"></p>
     </div>
-
-    <div v-else class="pd-not-found">
-      <div class="pd-back-row">
-        <span class="pd-rule-line" aria-hidden="true"></span>
-        <router-link to="/projects" class="pd-back">← all projects</router-link>
-        <span class="pd-rule-line" aria-hidden="true"></span>
-      </div>
-      <h1 class="pd-title">Project not found</h1>
-    </div>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
 import { PROJECT_CONTENT } from '../../data/projectContent.js'
+import { PROJECTS } from '../../data/projects.js'
 import ProjectMeta from '../../components/ProjectMeta.vue'
+import { usePageHead } from '../../composables/usePageHead.js'
 
-const route = useRoute()
-const content = computed(() => PROJECT_CONTENT[route.params.slug] ?? null)
+const props = defineProps({
+  slug: {
+    type: String,
+    required: true,
+  },
+})
+
+const content = computed(() => PROJECT_CONTENT[props.slug])
+const tagline = computed(() => PROJECTS.find(({ slug }) => slug === props.slug).tagline)
+
+usePageHead(() => ({
+  title: `${content.value.title} — a project by Janis Walliser (PhyberApex)`,
+  description: `${tagline.value} Built with ${content.value.tech}.`,
+  path: `/projects/${props.slug}`,
+  type: 'article',
+}))
 </script>
 
 <style scoped>
@@ -286,10 +292,5 @@ const content = computed(() => PROJECT_CONTENT[route.params.slug] ?? null)
 
 .pd-outro :deep(a):hover {
   text-decoration: underline;
-}
-
-/* ── Not found ── */
-.pd-not-found .pd-title {
-  color: var(--color-text-3);
 }
 </style>
